@@ -41,14 +41,14 @@ a new plugin with the correct structure, tooling, and CI.
 
 ## How to use this template
 
-1. Click **"Use this template"** → **"Create a new repository"** on GitHub,
-   or clone and reset history:
+1. On GitHub, choose **Use this template** and then **Create a new repository**. Name your copy, then download it to your computer.
 
    ```bash
-   git clone --depth 1 https://github.com/OrgSDK/orgsdk-plugin-template.git orgsdk-plugin-<your-plugin>
-   cd orgsdk-plugin-<your-plugin>
-   rm -rf .git
-   git init
+   # Paste the HTTPS clone URL of your new repository between the quotes.
+   git clone "YOUR_REPOSITORY_URL" my-plugin
+
+   # Run the remaining commands inside your new copy.
+   cd my-plugin
    ```
 
 2. Search-replace these placeholders across the repo:
@@ -70,8 +70,11 @@ a new plugin with the correct structure, tooling, and CI.
 4. Install, validate, and run:
 
    ```bash
+   # Install the project tools.
    bun install
-   bun run build   # typecheck + validate + package
+
+   # Check the plugin and create its package.
+   bun run build
    ```
 
 5. Push to GitHub — CI runs automatically.
@@ -103,9 +106,13 @@ Requires [Bun](https://bun.sh) ≥ 1.3.x.
 
 ```bash
 bun install          # install dependencies
+
+# Check the source and tests.
 bun run check        # biome lint + format check
 bun run typecheck    # tsc --noEmit
 bun run test         # bun test
+
+# Validate and package the plugin.
 bun run validate     # manifest + source purity validation (orgsdk-plugin validate)
 bun run package      # stage artifact into dist/ (orgsdk-plugin package)
 bun run build        # full pipeline: typecheck → validate → package

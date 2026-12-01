@@ -10,14 +10,11 @@ export const safeFunctions: SafeFunction[] = [
 		name: "example",
 		requiredCredentials: ["my-service"],
 		handler: async (
-			credentials: Record<string, unknown>,
+			credentials: { "my-service"?: { secret_apiKey?: string } },
 			params: { input: string },
 		): Promise<ExampleResult> => {
-			// Extract the API key from the injected credentials.
-			const providerCreds = credentials["my-service"] as
-				| Record<string, unknown>
-				| undefined;
-			const apiKey = providerCreds?.secret_apiKey as string | undefined;
+			// OrgSDK supplies the key saved for this service in the project.
+			const apiKey = credentials["my-service"]?.secret_apiKey;
 			if (!apiKey) {
 				throw new Error(
 					"API key not configured. Add it in the dashboard (Credentials tab).",
@@ -66,7 +63,10 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Basic usage",
-					code: 'const result = await example({ input: "hello" });\nconsole.log(result.message);',
+					code: `// Ask the starter plugin to echo a greeting.
+const reply = await myPlugin.example({ input: "hello" });
+
+return reply.message;`,
 				},
 			],
 		},
