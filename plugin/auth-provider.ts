@@ -7,7 +7,7 @@ import type { AuthProvider, PluginContext } from "@orgsdk/plugins";
  * `storeToken` / `authSetup` field names to match your API's credential shape.
  */
 export class MyAuthProvider implements AuthProvider {
-	readonly type = "token" as const;
+	readonly type = "token";
 	readonly authMeta = { displayName: "My Service" };
 	private readonly ctx: PluginContext;
 
