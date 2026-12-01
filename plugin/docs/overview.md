@@ -21,6 +21,9 @@ Describe what your plugin does and why an agent would use it.
 ## Using it in a workflow
 
 ```typescript
-const result = await example({ input: "hello" });
-console.log(result.message);
+// Send a greeting to the example function in the starter plugin.
+const reply = await myPlugin.example({ input: "hello" });
+
+// The starter returns "You sent: hello".
+return reply.message;
 ```

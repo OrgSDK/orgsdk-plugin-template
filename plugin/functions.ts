@@ -66,7 +66,10 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Basic usage",
-					code: 'const result = await example({ input: "hello" });\nconsole.log(result.message);',
+					code: `// Ask the starter plugin to echo a greeting.
+const reply = await myPlugin.example({ input: "hello" });
+
+return reply.message;`,
 				},
 			],
 		},
